@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Register | Student Notes App</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+  <nav class="navbar navbar-expand-lg navbar-dark shadow-sm">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="index.html"><i class="bi bi-journal-bookmark-fill me-2"></i>Student Notes</a>
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-1">
+          <li class="nav-item"><a class="nav-link" href="index.html"><i class="bi bi-house me-1"></i>Home</a></li>
+          <li class="nav-item"><a class="nav-link active" href="register.html"><i class="bi bi-person-plus me-1"></i>Register</a></li>
+          <li class="nav-item"><a class="nav-link" href="login.html"><i class="bi bi-box-arrow-in-right me-1"></i>Login</a></li>
+          <li class="nav-item ms-lg-2">
+            <button class="dark-toggle" onclick="toggleTheme()">
+              <i class="bi bi-moon-stars-fill" id="themeIcon"></i>
+              <span id="themeLabel">Dark</span>
+              <div class="toggle-switch"></div>
+            </button>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <div class="flex-grow-1 py-5" style="background:var(--bg)">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-12 col-md-8 col-lg-6">
+
+          <div class="form-card card border-0">
+            <div class="card-body">
+
+              <div class="text-center mb-4">
+                <div class="icon-circle mx-auto mb-3">
+                  <i class="bi bi-person-plus-fill fs-2"></i>
+                </div>
+                <h3 class="fw-bold mb-1" style="color:var(--text)">Create Account</h3>
+                <p style="color:var(--text-muted);font-size:0.875rem">Fill in your details and ID card info</p>
+              </div>
+
+              <div id="alertBox" class="alert d-none"></div>
+
+              <form id="registerForm" novalidate>
+
+                <!-- Section: Account -->
+                <div class="mb-3 pb-2" style="border-bottom:1px solid var(--border)">
+                  <p class="fw-bold mb-3" style="color:var(--primary);font-size:0.8rem;text-transform:uppercase;letter-spacing:0.5px">
+                    <i class="bi bi-lock me-1"></i>Account Details
+                  </p>
+                  <div class="mb-3">
+                    <label class="form-label">Full Name</label>
+                    <div class="input-group">
+                      <span class="input-group-text"><i class="bi bi-person"></i></span>
+                      <input type="text" class="form-control" id="name" placeholder="e.g. Arslaan Sharique" required/>
+                    </div>
+                  </div>
+                  <div class="mb-3">
+                    <label class="form-label">Email Address</label>
+                    <div class="input-group">
+                      <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+                      <input type="email" class="form-control" id="email" placeholder="e.g. arslaan@email.com" required/>
+                    </div>
+                  </div>
+                  <div class="mb-3">
+                    <label class="form-label">Password</label>
+                    <div class="input-group">
+                      <span class="input-group-text"><i class="bi bi-key"></i></span>
+                      <input type="password" class="form-control" id="password" placeholder="Min 6 characters" required/>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Section: ID Card -->
+                <div class="mt-3">
+                  <p class="fw-bold mb-3" style="color:var(--primary);font-size:0.8rem;text-transform:uppercase;letter-spacing:0.5px">
+                    <i class="bi bi-person-badge me-1"></i>ID Card Details
+                  </p>
+                  <div class="row g-3">
+                    <div class="col-12 col-sm-6">
+                      <label class="form-label">Roll Number</label>
+                      <input type="text" class="form-control" id="rollNumber" placeholder="e.g. 12405603"/>
+                    </div>
+                    <div class="col-12 col-sm-6">
+                      <label class="form-label">Batch / Year</label>
+                      <input type="text" class="form-control" id="batch" placeholder="e.g. 2024"/>
+                    </div>
+                    <div class="col-12">
+                      <label class="form-label">Department</label>
+                      <input type="text" class="form-control" id="department" placeholder="e.g. Computer Science"/>
+                    </div>
+                    <div class="col-12">
+                      <label class="form-label">University / College</label>
+                      <input type="text" class="form-control" id="university" placeholder="e.g. Lovely Professional University"/>
+                    </div>
+                    <div class="col-12 col-sm-6">
+                      <label class="form-label">Valid Upto</label>
+                      <input type="text" class="form-control" id="validUpto" placeholder="e.g. 01/07/2026"/>
+                    </div>
+                  </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary w-100 py-2 mt-4">
+                  <span id="btnText"><i class="bi bi-check-circle me-1"></i>Register</span>
+                  <span id="btnSpinner" class="spinner-border spinner-border-sm d-none"></span>
+                </button>
+              </form>
+
+              <div class="text-center mt-3 pt-3" style="border-top:1px solid var(--border)">
+                <p style="color:var(--text-muted);font-size:0.85rem;margin:0">
+                  Already have an account?
+                  <a href="login.html" style="color:var(--primary);font-weight:600;text-decoration:none"> Login →</a>
+                </p>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="text-center py-3 border-top">&copy; 2026 Student Notes App</footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    const html = document.documentElement;
+    const themeIcon = document.getElementById('themeIcon');
+    const themeLabel = document.getElementById('themeLabel');
+    function applyTheme(t) {
+      html.setAttribute('data-theme', t);
+      localStorage.setItem('theme', t);
+      themeIcon.className = t === 'dark' ? 'bi bi-sun-fill' : 'bi bi-moon-stars-fill';
+      themeLabel.textContent = t === 'dark' ? 'Light' : 'Dark';
+    }
+    function toggleTheme() { applyTheme(html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'); }
+    applyTheme(localStorage.getItem('theme') || 'light');
+
+    function showAlert(msg, type) {
+      const a = document.getElementById('alertBox');
+      a.className = `alert alert-${type}`;
+      a.textContent = msg;
+      a.classList.remove('d-none');
+    }
+
+    document.getElementById('registerForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btnText = document.getElementById('btnText');
+      const btnSpinner = document.getElementById('btnSpinner');
+
+      const body = {
+        name: document.getElementById('name').value.trim(),
+        email: document.getElementById('email').value.trim(),
+        password: document.getElementById('password').value,
+        rollNumber: document.getElementById('rollNumber').value.trim(),
+        batch: document.getElementById('batch').value.trim(),
+        department: document.getElementById('department').value.trim(),
+        university: document.getElementById('university').value.trim(),
+        validUpto: document.getElementById('validUpto').value.trim()
+      };
+
+      if (!body.name || !body.email || !body.password) {
+        showAlert('Name, email and password are required.', 'warning'); return;
+      }
+      if (body.password.length < 6) {
+        showAlert('Password must be at least 6 characters.', 'warning'); return;
+      }
+
+      btnText.classList.add('d-none'); btnSpinner.classList.remove('d-none');
+
+      try {
+        const res = await fetch('/api/users/register', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(body)
+        });
+        const data = await res.json();
+        if (res.ok) {
+          showAlert('Registered successfully! Redirecting...', 'success');
+          setTimeout(() => window.location.href = 'index.html', 1500);
+        } else {
+          showAlert(data.message || 'Registration failed.', 'danger');
+        }
+      } catch {
+        showAlert('Cannot connect to server.', 'danger');
+      } finally {
+        btnText.classList.remove('d-none'); btnSpinner.classList.add('d-none');
+      }
+    });
+  </script>
+</body>
+</html>

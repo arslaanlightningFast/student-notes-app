@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>My Profile | Student Notes App</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/style.css"/>
+  <style>
+    .avatar-wrap {
+      position: relative;
+      width: 110px;
+      height: 110px;
+      margin: 0 auto;
+    }
+    .avatar-img {
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid var(--primary);
+      background: var(--primary-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .avatar-placeholder {
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      border: 4px solid var(--primary);
+      background: var(--primary-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      color: var(--primary);
+    }
+    .avatar-edit-btn {
+      position: absolute;
+      bottom: 4px;
+      right: 4px;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: white;
+      border: 2px solid var(--surface);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 0.8rem;
+      transition: background 0.2s;
+    }
+    .avatar-edit-btn:hover { background: var(--primary-hover); }
+    #picInput { display: none; }
+
+    .id-card-preview {
+      border: 2px solid var(--primary);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+    .id-card-header {
+      background: var(--navbar-bg);
+      padding: 1rem 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+    .id-card-body {
+      background: var(--surface);
+      padding: 1.2rem;
+    }
+    .id-label {
+      font-size: 0.65rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .id-value {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+  </style>
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark shadow-sm">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="index.html"><i class="bi bi-journal-bookmark-fill me-2"></i>Student Notes</a>
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-1">
+          <li class="nav-item"><a class="nav-link" href="index.html"><i class="bi bi-house me-1"></i>Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="upload.html"><i class="bi bi-upload me-1"></i>Upload</a></li>
+          <li class="nav-item"><a class="nav-link active" href="profile.html"><i class="bi bi-person-circle me-1"></i>Profile</a></li>
+          <li class="nav-item ms-lg-2">
+            <button class="dark-toggle" onclick="toggleTheme()">
+              <i class="bi bi-moon-stars-fill" id="themeIcon"></i>
+              <span id="themeLabel">Dark</span>
+              <div class="toggle-switch"></div>
+            </button>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <div class="flex-grow-1 py-5" style="background:var(--bg)">
+    <div class="container">
+
+      <!-- Not logged in -->
+      <div id="notLoggedIn" class="d-none text-center py-5">
+        <i class="bi bi-lock-fill display-3" style="color:var(--primary)"></i>
+        <h4 class="mt-3 fw-bold" style="color:var(--text)">Login Required</h4>
+        <p style="color:var(--text-muted)">Please login to view your profile.</p>
+        <a href="login.html" class="btn btn-primary px-4" style="border-radius:50px">
+          <i class="bi bi-box-arrow-in-right me-1"></i>Login
+        </a>
+      </div>
+
+      <!-- Profile content -->
+      <div id="profileContent" class="d-none">
+        <div class="row g-4 justify-content-center">
+
+          <!-- Left: Avatar + Quick Info -->
+          <div class="col-12 col-md-4 col-lg-3">
+            <div class="form-card card border-0 text-center p-4">
+
+              <!-- Avatar -->
+              <div class="avatar-wrap mb-3">
+                <div id="avatarPlaceholder" class="avatar-placeholder">
+                  <i class="bi bi-person-fill"></i>
+                </div>
+                <img id="avatarImg" src="" alt="Profile" class="avatar-img d-none"/>
+                <div class="avatar-edit-btn" onclick="document.getElementById('picInput').click()" title="Change photo">
+                  <i class="bi bi-camera-fill"></i>
+                </div>
+              </div>
+              <input type="file" id="picInput" accept="image/*"/>
+
+              <h5 class="fw-bold mb-0" style="color:var(--text)" id="profileName">—</h5>
+              <p style="color:var(--text-muted);font-size:0.82rem" id="profileEmail">—</p>
+
+              <div id="uploadStatus" class="alert d-none py-2 mt-2" style="font-size:0.8rem"></div>
+
+              <div class="mt-3 pt-3" style="border-top:1px solid var(--border)">
+                <a href="upload.html" class="btn btn-primary w-100 mb-2" style="border-radius:10px;font-size:0.85rem">
+                  <i class="bi bi-cloud-upload me-1"></i>Upload a Note
+                </a>
+                <button onclick="logout()" class="btn w-100" style="border-radius:10px;font-size:0.85rem;background:var(--surface-2);color:var(--text-muted);border:1px solid var(--border)">
+                  <i class="bi bi-box-arrow-right me-1"></i>Logout
+                </button>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Right: ID Card -->
+          <div class="col-12 col-md-8 col-lg-6">
+
+            <div class="id-card-preview shadow-sm">
+              <!-- Header -->
+              <div class="id-card-header">
+                <div id="cardAvatarWrap" style="width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,0.15);display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0">
+                  <i class="bi bi-mortarboard-fill text-white fs-5" id="cardAvatarIcon"></i>
+                  <img id="cardAvatarImg" src="" alt="" style="width:48px;height:48px;object-fit:cover;border-radius:50%;display:none"/>
+                </div>
+                <div>
+                  <div class="text-white fw-bold" style="font-size:0.95rem">Student Notes App</div>
+                  <div style="color:rgba(255,255,255,0.7);font-size:0.75rem">Official Student Identity Card</div>
+                </div>
+                <div class="ms-auto">
+                  <div style="background:rgba(255,255,255,0.15);border-radius:6px;padding:3px 10px;color:white;font-size:0.72rem;font-weight:600" id="cardBatch">—</div>
+                </div>
+              </div>
+
+              <!-- Body -->
+              <div class="id-card-body">
+                <div class="d-flex gap-3 align-items-start mb-3">
+                  <!-- Photo -->
+                  <div style="width:80px;height:96px;border-radius:10px;overflow:hidden;border:2px solid var(--border);flex-shrink:0;background:var(--primary-light);display:flex;align-items:center;justify-content:center">
+                    <i class="bi bi-person-fill fs-2" style="color:var(--primary)" id="cardPhotoIcon"></i>
+                    <img id="cardPhoto" src="" alt="" style="width:80px;height:96px;object-fit:cover;display:none"/>
+                  </div>
+                  <!-- Name + Roll -->
+                  <div>
+                    <div class="id-label">Student Name</div>
+                    <div style="font-size:1.15rem;font-weight:700;color:var(--text);margin-bottom:8px" id="cardName">—</div>
+                    <div class="id-label">Roll Number</div>
+                    <div class="id-value" id="cardRoll">—</div>
+                  </div>
+                </div>
+
+                <div style="border-top:1px solid var(--border);padding-top:1rem">
+                  <div class="row g-2">
+                    <div class="col-6">
+                      <div class="id-label">Department</div>
+                      <div class="id-value" id="cardDept">—</div>
+                    </div>
+                    <div class="col-6">
+                      <div class="id-label">University</div>
+                      <div class="id-value" id="cardUni">—</div>
+                    </div>
+                    <div class="col-6">
+                      <div class="id-label">Valid Upto</div>
+                      <div class="id-value" id="cardValid">—</div>
+                    </div>
+                    <div class="col-6">
+                      <div class="id-label">Email</div>
+                      <div class="id-value" style="font-size:0.78rem;word-break:break-all" id="cardEmail">—</div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="d-flex align-items-center justify-content-between mt-3 pt-2" style="border-top:1px solid var(--border)">
+                  <span style="font-size:0.75rem;color:var(--text-muted)">
+                    <i class="bi bi-patch-check-fill me-1" style="color:var(--primary)"></i>Verified Member
+                  </span>
+                  <span style="font-size:0.72rem;color:var(--text-muted)">Student Notes App · 2026</span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <footer class="text-center py-3 border-top">&copy; 2026 Student Notes App</footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // ===== Theme =====
+    const html = document.documentElement;
+    const themeIcon = document.getElementById('themeIcon');
+    const themeLabel = document.getElementById('themeLabel');
+    function applyTheme(t) {
+      html.setAttribute('data-theme', t);
+      localStorage.setItem('theme', t);
+      themeIcon.className = t === 'dark' ? 'bi bi-sun-fill' : 'bi bi-moon-stars-fill';
+      themeLabel.textContent = t === 'dark' ? 'Light' : 'Dark';
+    }
+    function toggleTheme() { applyTheme(html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'); }
+    applyTheme(localStorage.getItem('theme') || 'light');
+
+    // ===== Load Profile =====
+    async function loadProfile() {
+      try {
+        const res = await fetch('/api/users/me');
+        if (!res.ok) { document.getElementById('notLoggedIn').classList.remove('d-none'); return; }
+        const user = await res.json();
+        document.getElementById('profileContent').classList.remove('d-none');
+        fillProfile(user);
+      } catch {
+        document.getElementById('notLoggedIn').classList.remove('d-none');
+      }
+    }
+
+    function fillProfile(user) {
+      document.getElementById('profileName').textContent  = user.name;
+      document.getElementById('profileEmail').textContent = user.email;
+      document.getElementById('cardName').textContent     = user.name;
+      document.getElementById('cardEmail').textContent    = user.email;
+      document.getElementById('cardRoll').textContent     = user.rollNumber  || '—';
+      document.getElementById('cardDept').textContent     = user.department  || '—';
+      document.getElementById('cardBatch').textContent    = user.batch       || '—';
+      document.getElementById('cardUni').textContent      = user.university  || '—';
+      document.getElementById('cardValid').textContent    = user.validUpto   || '—';
+
+      if (user.profilePic) setAvatar('/' + user.profilePic);
+    }
+
+    function setAvatar(src) {
+      // Sidebar avatar
+      document.getElementById('avatarPlaceholder').classList.add('d-none');
+      const img = document.getElementById('avatarImg');
+      img.src = src; img.classList.remove('d-none');
+
+      // ID card header avatar
+      document.getElementById('cardAvatarIcon').style.display = 'none';
+      const cardImg = document.getElementById('cardAvatarImg');
+      cardImg.src = src; cardImg.style.display = 'block';
+
+      // ID card photo
+      document.getElementById('cardPhotoIcon').style.display = 'none';
+      const cardPhoto = document.getElementById('cardPhoto');
+      cardPhoto.src = src; cardPhoto.style.display = 'block';
+    }
+
+    // ===== Upload Profile Pic =====
+    document.getElementById('picInput').addEventListener('change', async function () {
+      const file = this.files[0];
+      if (!file) return;
+
+      const status = document.getElementById('uploadStatus');
+      status.className = 'alert alert-secondary py-2 mt-2';
+      status.textContent = 'Uploading...';
+      status.classList.remove('d-none');
+
+      const formData = new FormData();
+      formData.append('profilePic', file);
+
+      try {
+        const res = await fetch('/api/users/upload-pic', { method: 'POST', body: formData });
+        const data = await res.json();
+        if (res.ok) {
+          setAvatar('/' + data.profilePic);
+          status.className = 'alert alert-success py-2 mt-2';
+          status.textContent = 'Profile picture updated!';
+          setTimeout(() => status.classList.add('d-none'), 2500);
+        } else {
+          status.className = 'alert alert-danger py-2 mt-2';
+          status.textContent = data.message || 'Upload failed.';
+        }
+      } catch {
+        status.className = 'alert alert-danger py-2 mt-2';
+        status.textContent = 'Cannot connect to server.';
+      }
+    });
+
+    async function logout() {
+      await fetch('/api/users/logout', { method: 'POST' });
+      window.location.href = 'login.html';
+    }
+
+    loadProfile();
+  </script>
+</body>
+</html>

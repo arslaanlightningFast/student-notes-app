@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Home | Student Notes App</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark shadow-sm">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="index.html">
+        <i class="bi bi-journal-bookmark-fill me-2"></i>Student Notes
+      </a>
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-1">
+          <li class="nav-item"><a class="nav-link active" href="index.html"><i class="bi bi-house me-1"></i>Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="upload.html"><i class="bi bi-upload me-1"></i>Upload</a></li>
+          <li class="nav-item" id="navAuthItem">
+            <a class="nav-link" href="login.html"><i class="bi bi-box-arrow-in-right me-1"></i>Login</a>
+          </li>
+          <li class="nav-item ms-lg-2">
+            <button class="dark-toggle" onclick="toggleTheme()" id="themeBtn">
+              <i class="bi bi-moon-stars-fill" id="themeIcon"></i>
+              <span id="themeLabel">Dark</span>
+              <div class="toggle-switch" id="toggleSwitch"></div>
+            </button>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Banner -->
+  <div class="hero-banner text-white text-center">
+    <div class="container position-relative" style="z-index:1">
+      <h1 class="fw-bold mb-3">
+        Share &amp; Discover<br/>Study Notes
+      </h1>
+      <p class="lead mb-0">
+        Upload your notes, browse others' materials, and download PDFs instantly.
+      </p>
+
+      <!-- Stats Bar -->
+      <div class="stats-bar mx-auto" style="width:fit-content">
+        <div class="stat-item">
+          <div class="stat-num" id="statNotes">0</div>
+          <div class="stat-label">Notes Uploaded</div>
+        </div>
+        <div style="width:1px;background:rgba(255,255,255,0.2)"></div>
+        <div class="stat-item">
+          <div class="stat-num" id="statSubjects">0</div>
+          <div class="stat-label">Subjects</div>
+        </div>
+        <div style="width:1px;background:rgba(255,255,255,0.2)"></div>
+        <div class="stat-item">
+          <div class="stat-num" id="statContributors">0</div>
+          <div class="stat-label">Contributors</div>
+        </div>
+      </div>
+
+      <div class="d-flex gap-2 justify-content-center flex-wrap mt-4">
+        <a href="upload.html" class="btn btn-light fw-semibold px-4 py-2" style="border-radius:50px;color:#4f46e5">
+          <i class="bi bi-cloud-upload me-1"></i>Upload a Note
+        </a>
+        <a href="register.html" class="btn btn-outline-light fw-semibold px-4 py-2" style="border-radius:50px">
+          <i class="bi bi-person-plus me-1"></i>Register
+        </a>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- Uploader ID Card Modal -->
+  <div class="modal fade" id="idCardModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0 rounded-4 overflow-hidden" style="background:var(--surface)">
+        <!-- Modal Header (gradient) -->
+        <div style="background:var(--navbar-bg);padding:1.2rem 1.5rem;display:flex;align-items:center;gap:1rem">
+          <div style="width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,0.15);display:flex;align-items:center;justify-content:center;flex-shrink:0">
+            <i class="bi bi-mortarboard-fill text-white fs-5"></i>
+          </div>
+          <div>
+            <div class="text-white fw-bold" style="font-size:0.95rem">Student Notes App</div>
+            <div style="color:rgba(255,255,255,0.7);font-size:0.75rem">Official Student Identity Card</div>
+          </div>
+          <button type="button" class="btn-close btn-close-white ms-auto" data-bs-dismiss="modal"></button>
+        </div>
+        <!-- Modal Body -->
+        <div style="padding:1.5rem;background:var(--surface)">
+          <div class="d-flex gap-3 align-items-start mb-3">
+            <!-- Photo -->
+            <div style="width:72px;height:88px;border-radius:10px;background:var(--primary-light);border:2px solid var(--border);overflow:hidden;display:flex;align-items:center;justify-content:center;flex-shrink:0" id="modalPhotoWrap">
+              <i class="bi bi-person-fill fs-3" style="color:var(--primary)" id="modalPhotoIcon"></i>
+              <img id="modalPhoto" src="" alt="" style="width:72px;height:88px;object-fit:cover;display:none"/>
+            </div>
+            <!-- Name + Roll -->
+            <div>
+              <div style="font-size:0.68rem;color:var(--text-muted);font-weight:600;text-transform:uppercase;letter-spacing:0.5px">Student Name</div>
+              <div style="font-size:1.1rem;font-weight:700;color:var(--text)" id="modalName">—</div>
+              <div style="font-size:0.68rem;color:var(--text-muted);font-weight:600;text-transform:uppercase;letter-spacing:0.5px;margin-top:6px">Roll Number</div>
+              <div style="font-size:0.9rem;font-weight:600;color:var(--text)" id="modalRoll">—</div>
+            </div>
+          </div>
+          <div style="border-top:1px solid var(--border);padding-top:1rem">
+            <div class="row g-2">
+              <div class="col-6">
+                <div style="font-size:0.68rem;color:var(--text-muted);font-weight:600;text-transform:uppercase;letter-spacing:0.5px">Department</div>
+                <div style="font-size:0.88rem;font-weight:600;color:var(--text)" id="modalDept">—</div>
+              </div>
+              <div class="col-6">
+                <div style="font-size:0.68rem;color:var(--text-muted);font-weight:600;text-transform:uppercase;letter-spacing:0.5px">Batch</div>
+                <div style="font-size:0.88rem;font-weight:600;color:var(--text)" id="modalBatch">—</div>
+              </div>
+              <div class="col-12">
+                <div style="font-size:0.68rem;color:var(--text-muted);font-weight:600;text-transform:uppercase;letter-spacing:0.5px">University</div>
+                <div style="font-size:0.88rem;font-weight:600;color:var(--text)" id="modalUniversity">—</div>
+              </div>
+              <div class="col-6">
+                <div style="font-size:0.68rem;color:var(--text-muted);font-weight:600;text-transform:uppercase;letter-spacing:0.5px">Valid Upto</div>
+                <div style="font-size:0.88rem;font-weight:600;color:var(--text)" id="modalValid">—</div>
+              </div>
+            </div>
+          </div>
+          <div class="d-flex align-items-center justify-content-between mt-3 pt-2" style="border-top:1px solid var(--border)">
+            <span style="font-size:0.75rem;color:var(--text-muted)">
+              <i class="bi bi-patch-check-fill me-1" style="color:var(--primary)"></i>Verified Member
+            </span>
+            <span style="font-size:0.72rem;color:var(--text-muted)" id="modalNote">—</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Notes Section -->
+  <main class="container py-5 flex-grow-1">
+
+    <!-- Toolbar -->
+    <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3">
+      <div>
+        <h4 class="section-title mb-0"><i class="bi bi-collection-fill me-2" style="color:var(--primary)"></i>All Notes</h4>
+        <p class="mb-0 mt-1" style="color:var(--text-muted);font-size:0.85rem" id="noteCount">Loading...</p>
+      </div>
+      <div class="d-flex gap-2 flex-wrap">
+        <!-- Search -->
+        <div class="input-group" style="width:220px">
+          <span class="input-group-text"><i class="bi bi-search" style="font-size:0.8rem"></i></span>
+          <input type="text" class="form-control form-control-sm" id="searchInput" placeholder="Search notes..."/>
+        </div>
+        <button class="btn btn-outline-secondary btn-sm px-3" onclick="loadNotes()" style="border-radius:8px">
+          <i class="bi bi-arrow-clockwise me-1"></i>Refresh
+        </button>
+      </div>
+    </div>
+
+    <!-- Loading Spinner -->
+    <div id="loadingSpinner" class="text-center py-5">
+      <div class="spinner-border" style="color:var(--primary)" role="status"></div>
+      <p class="mt-3" style="color:var(--text-muted)">Fetching notes...</p>
+    </div>
+
+    <!-- Error -->
+    <div id="errorMsg" class="alert alert-danger d-none">
+      <i class="bi bi-exclamation-triangle-fill me-2"></i>
+      Could not load notes. Make sure the backend server is running on port 5000.
+    </div>
+
+    <!-- Empty State -->
+    <div id="emptyState" class="text-center py-5 d-none">
+      <i class="bi bi-inbox display-1"></i>
+      <h5 class="mt-3">No notes uploaded yet</h5>
+      <p style="color:var(--text-muted);font-size:0.9rem">Be the first to share your study material!</p>
+      <a href="upload.html" class="btn btn-primary mt-1 px-4" style="border-radius:50px">
+        <i class="bi bi-plus-circle me-1"></i>Upload First Note
+      </a>
+    </div>
+
+    <!-- Notes Grid -->
+    <div id="notesGrid" class="row g-4 d-none"></div>
+
+    <!-- No search results -->
+    <div id="noResults" class="text-center py-4 d-none">
+      <i class="bi bi-search display-4" style="color:var(--text-muted);opacity:0.4"></i>
+      <p class="mt-3" style="color:var(--text-muted)">No notes match your search.</p>
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="text-center py-3 border-top">
+    <span>&copy; 2026 Student Notes App &mdash; Built with Node.js, Express &amp; MongoDB</span>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // ===== Theme Toggle =====
+    const html = document.documentElement;
+    const themeIcon = document.getElementById('themeIcon');
+    const themeLabel = document.getElementById('themeLabel');
+
+    function applyTheme(theme) {
+      html.setAttribute('data-theme', theme);
+      localStorage.setItem('theme', theme);
+      if (theme === 'dark') {
+        themeIcon.className = 'bi bi-sun-fill';
+        themeLabel.textContent = 'Light';
+      } else {
+        themeIcon.className = 'bi bi-moon-stars-fill';
+        themeLabel.textContent = 'Dark';
+      }
+    }
+
+    function toggleTheme() {
+      const current = html.getAttribute('data-theme');
+      applyTheme(current === 'dark' ? 'light' : 'dark');
+    }
+
+    // Load saved theme on startup
+    applyTheme(localStorage.getItem('theme') || 'light');
+
+    // ===== Badge colours =====
+    const palette = [
+      { bg: '#eef2ff', text: '#4f46e5', bar: '#4f46e5' },
+      { bg: '#ecfdf5', text: '#059669', bar: '#10b981' },
+      { bg: '#fef3c7', text: '#d97706', bar: '#f59e0b' },
+      { bg: '#fce7f3', text: '#db2777', bar: '#ec4899' },
+      { bg: '#e0f2fe', text: '#0284c7', bar: '#0ea5e9' },
+      { bg: '#f3e8ff', text: '#7c3aed', bar: '#a855f7' },
+    ];
+
+    function getPalette(str) {
+      let sum = 0;
+      for (let c of str) sum += c.charCodeAt(0);
+      return palette[sum % palette.length];
+    }
+
+    function formatDate(iso) {
+      return new Date(iso).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
+    }
+
+    // ===== Notes Data =====
+    let allNotes = [];
+
+    async function loadNotes() {
+      document.getElementById('loadingSpinner').classList.remove('d-none');
+      document.getElementById('notesGrid').classList.add('d-none');
+      document.getElementById('errorMsg').classList.add('d-none');
+      document.getElementById('emptyState').classList.add('d-none');
+      document.getElementById('noResults').classList.add('d-none');
+      document.getElementById('noteCount').textContent = 'Loading...';
+
+      try {
+        const res = await fetch('/api/notes');
+        if (!res.ok) throw new Error();
+        allNotes = await res.json();
+
+        document.getElementById('loadingSpinner').classList.add('d-none');
+
+        // Update stats
+        const subjects = new Set(allNotes.map(n => n.subject.toLowerCase())).size;
+        const contributors = new Set(allNotes.map(n => n.uploadedBy.toLowerCase())).size;
+        animateCount('statNotes', allNotes.length);
+        animateCount('statSubjects', subjects);
+        animateCount('statContributors', contributors);
+
+        if (allNotes.length === 0) {
+          document.getElementById('emptyState').classList.remove('d-none');
+          document.getElementById('noteCount').textContent = 'No notes yet';
+          return;
+        }
+
+        document.getElementById('noteCount').textContent = `${allNotes.length} note${allNotes.length !== 1 ? 's' : ''} available`;
+        renderNotes(allNotes);
+
+      } catch (err) {
+        document.getElementById('loadingSpinner').classList.add('d-none');
+        document.getElementById('errorMsg').classList.remove('d-none');
+        document.getElementById('noteCount').textContent = '';
+      }
+    }
+
+    function renderNotes(notes) {
+      const grid = document.getElementById('notesGrid');
+      const noResults = document.getElementById('noResults');
+      grid.innerHTML = '';
+
+      if (notes.length === 0) {
+        grid.classList.add('d-none');
+        noResults.classList.remove('d-none');
+        return;
+      }
+
+      noResults.classList.add('d-none');
+      grid.classList.remove('d-none');
+
+      notes.forEach(note => {
+        const p = getPalette(note.subject);
+        const uploaderData = encodeURIComponent(JSON.stringify({
+          name: note.uploadedBy || '—',
+          roll: note.uploaderRoll || '—',
+          dept: note.uploaderDept || '—',
+          batch: note.uploaderBatch || '—',
+          university: note.uploaderUniversity || '—',
+          valid: note.uploaderValid || '—',
+          pic: note.uploaderPic || '',
+          noteTitle: note.title
+        }));
+
+        const card = `
+          <div class="col-12 col-sm-6 col-xl-4">
+            <div class="card note-card h-100 border-0">
+              <div class="card-top-bar" style="background:${p.bar}"></div>
+              <div class="card-body d-flex flex-column">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <span class="subject-badge" style="background:${p.bg};color:${p.text}">${note.subject}</span>
+                  <small style="color:var(--text-muted)">${formatDate(note.createdAt)}</small>
+                </div>
+                <h6 class="card-title fw-bold mt-1 mb-2">${note.title}</h6>
+                <p class="card-text flex-grow-1">${note.description}</p>
+                <div class="card-footer-bar">
+                  <div class="d-flex align-items-center justify-content-between gap-2 flex-wrap">
+                    <button onclick="showIdCard('${uploaderData}')"
+                      style="background:var(--primary-light);color:var(--primary);border:none;border-radius:50px;padding:4px 12px;font-size:0.78rem;font-weight:600;display:flex;align-items:center;gap:5px;cursor:pointer">
+                      <i class="bi bi-person-badge"></i>${note.uploadedBy}
+                    </button>
+                    <a href="/${note.fileUrl}" download class="btn-download">
+                      <i class="bi bi-download"></i> PDF
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+        grid.insertAdjacentHTML('beforeend', card);
+      });
+    }
+
+    // ===== Search =====
+    document.getElementById('searchInput').addEventListener('input', function () {
+      const q = this.value.trim().toLowerCase();
+      if (!q) {
+        renderNotes(allNotes);
+        return;
+      }
+      const filtered = allNotes.filter(n =>
+        n.title.toLowerCase().includes(q) ||
+        n.subject.toLowerCase().includes(q) ||
+        n.uploadedBy.toLowerCase().includes(q) ||
+        n.description.toLowerCase().includes(q)
+      );
+      renderNotes(filtered);
+    });
+
+    // ===== Count Animation =====
+    function animateCount(id, target) {
+      const el = document.getElementById(id);
+      let current = 0;
+      const step = Math.ceil(target / 20);
+      const timer = setInterval(() => {
+        current = Math.min(current + step, target);
+        el.textContent = current;
+        if (current >= target) clearInterval(timer);
+      }, 40);
+    }
+
+    loadNotes();
+
+    // ===== Navbar Auth =====
+    async function checkAuth() {
+      try {
+        const res = await fetch('/api/users/me');
+        const navItem = document.getElementById('navAuthItem');
+        if (res.ok) {
+          const user = await res.json();
+          const avatarHtml = user.profilePic
+            ? `<img src="/${user.profilePic}" style="width:28px;height:28px;border-radius:50%;object-fit:cover;border:2px solid rgba(255,255,255,0.4)" />`
+            : `<i class="bi bi-person-circle"></i>`;
+          navItem.innerHTML = `
+            <div class="d-flex align-items-center gap-2">
+              <a class="nav-link d-flex align-items-center gap-2" href="profile.html" style="opacity:1">
+                ${avatarHtml} ${user.name}
+              </a>
+              <a class="nav-link" href="#" onclick="logout()"><i class="bi bi-box-arrow-right me-1"></i>Logout</a>
+            </div>`;
+        } else {
+          navItem.innerHTML = `<a class="nav-link" href="login.html"><i class="bi bi-box-arrow-in-right me-1"></i>Login</a>`;
+        }
+      } catch {}
+    }
+
+    async function logout() {
+      await fetch('/api/users/logout', { method: 'POST' });
+      window.location.reload();
+    }
+
+    checkAuth();
+
+    // ===== Uploader ID Card Modal =====
+    function showIdCard(encoded) {
+      const d = JSON.parse(decodeURIComponent(encoded));
+      document.getElementById('modalName').textContent       = d.name;
+      document.getElementById('modalRoll').textContent       = d.roll;
+      document.getElementById('modalDept').textContent       = d.dept;
+      document.getElementById('modalBatch').textContent      = d.batch;
+      document.getElementById('modalUniversity').textContent = d.university;
+      document.getElementById('modalValid').textContent      = d.valid;
+      document.getElementById('modalNote').textContent       = d.noteTitle;
+
+      // Show profile pic if available
+      const icon  = document.getElementById('modalPhotoIcon');
+      const photo = document.getElementById('modalPhoto');
+      if (d.pic) {
+        icon.style.display  = 'none';
+        photo.src           = '/' + d.pic;
+        photo.style.display = 'block';
+      } else {
+        icon.style.display  = '';
+        photo.style.display = 'none';
+      }
+
+      new bootstrap.Modal(document.getElementById('idCardModal')).show();
+    }
+  </script>
+
+</body>
+</html>
