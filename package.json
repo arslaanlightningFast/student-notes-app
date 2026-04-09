@@ -4,7 +4,15 @@
   "description": "A simple full-stack Student Notes App",
   "main": "server.js",
   "scripts": {
-    "start": "node server.js"
+    "start": "node server.js",
+    "gulp": "gulp",
+    "dev": "gulp dev",
+    "dev:proxy": "gulp dev:proxy",
+    "build": "gulp build",
+    "minify:css": "gulp styles",
+    "minify:js": "gulp scripts",
+    "images:compress": "gulp images",
+    "clean:dist": "gulp clean"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",
@@ -14,5 +22,16 @@
     "express-session": "^1.19.0",
     "mongoose": "^8.2.1",
     "multer": "^1.4.5-lts.1"
+  },
+  "devDependencies": {
+    "browser-sync": "^3.0.4",
+    "del": "^8.0.1",
+    "gulp": "^5.0.1",
+    "gulp-clean-css": "^4.3.0",
+    "gulp-imagemin": "^9.2.0",
+    "gulp-nodemon": "^2.5.0",
+    "gulp-plumber": "^1.2.1",
+    "gulp-sourcemaps": "^3.0.0",
+    "gulp-terser": "^2.1.0"
   }
 }
